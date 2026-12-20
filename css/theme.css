@@ -480,3 +480,156 @@ html body header.hdr .brand .mark { transition: width 0.28s, height 0.28s; }
 }
 @keyframes hdr-drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 :root[data-motion="off"] header.hdr.menu-open > .chips { animation: none; }
+
+/* One overlay layer for every page (owner 2026-12-20: a viewer's close button sat behind the floating header).
+   Full-screen viewers and dialogs sit above the header (60) and below the drawing layer (880), notes (9998) and
+   hands-free (99990), so Draw, Notes and Ask still work on top of an open viewer. */
+html body .iv, html body .em-modal, html body .hp-modal, html body .ov-dialog { z-index: 800 !important; }
+html body .iv [id$="-close"], html body .em-modal .em-x {
+  min-width: 36px; min-height: 36px; padding: 0 10px; font-size: 18px; line-height: 1; border-radius: 999px; cursor: pointer;
+  color: var(--text, #fff); background: color-mix(in srgb, var(--bg, #02060e) 70%, #fff 8%); border: 1px solid color-mix(in srgb, var(--text, #fff) 28%, transparent);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .5); position: relative; z-index: 2;
+}
+html body .iv [id$="-close"]:hover, html body .em-modal .em-x:hover { border-color: var(--accent, #6cf); color: var(--accent, #6cf); }
+html body .iv [id$="-close"]:focus-visible { outline: 2px solid var(--accent, #6cf); outline-offset: 2px; }
+
+/* Grouped header (nav_groups.js, 2026-12-20): Home · Movement ▾ · Body ▾ · Clinical ▾ · Explore ▾ · About, and a
+   Tools ▾ menu. Menus live on <body> (fixed), so the glass header never clips them. */
+html body header.hdr nav.tabs.tabs-grouped { gap: 6px; flex-wrap: nowrap; }
+html body .tabs-grouped .tg { display: inline-flex; }
+html body .tg-btn { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; font: inherit; color: inherit; background: transparent;
+  border: 1px solid transparent; border-radius: 999px; padding: 7px 14px; white-space: nowrap; }
+html body .tabs-grouped .tg-btn:hover, html body .tg-btn[aria-expanded=true] { background: color-mix(in srgb, var(--text, #fff) 7%, transparent); border-color: color-mix(in srgb, var(--text, #fff) 14%, transparent); }
+html body .tabs-grouped .tg.on .tg-btn { background: color-mix(in srgb, var(--accent, #6cf) 18%, transparent); border-color: color-mix(in srgb, var(--accent, #6cf) 55%, transparent); }
+html body .tg-cur:not(:empty) { font-size: .86em; opacity: .85; padding-left: 7px; border-left: 1px solid color-mix(in srgb, var(--text, #fff) 25%, transparent); }
+html body .tg-car { font-size: .72em; opacity: .7; transition: transform .2s ease; }
+html body .tg-btn[aria-expanded=true] .tg-car { transform: rotate(180deg); }
+html body .tg-menu { position: fixed; z-index: 950; min-width: 280px; max-width: min(360px, 94vw); padding: 8px; display: grid; gap: 2px;
+  border-radius: 16px; border: 1px solid color-mix(in srgb, var(--text, #fff) 14%, transparent);
+  background: color-mix(in srgb, var(--bg, #06101e) 88%, transparent); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: 0 24px 60px -18px rgba(0, 0, 0, .75); animation: tg-in .16s ease-out; }
+html body .tg-menu[hidden] { display: none; }
+@keyframes tg-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+:root[data-motion="off"] .tg-menu { animation: none; }
+html body .tg-menu > button { display: grid; gap: 2px; text-align: left; width: 100%; padding: 9px 12px; border-radius: 10px; border: 0; background: transparent;
+  color: var(--text, #fff); cursor: pointer; font: inherit; }
+html body .tg-menu > button:hover, html body .tg-menu > button:focus-visible { background: color-mix(in srgb, var(--accent, #6cf) 14%, transparent); outline: none; }
+html body .tg-menu > button[aria-selected=true] { background: color-mix(in srgb, var(--accent, #6cf) 22%, transparent); }
+html body .tg-menu > button[aria-selected=true] b::after { content: " ●"; color: var(--accent, #6cf); font-size: .7em; vertical-align: middle; }
+html body .tg-menu > button b { font-weight: 600; font-size: 14px; }
+html body .tg-menu > button small { font-size: 12px; opacity: .68; line-height: 1.35; }
+/* Tools menu: chips become full-width rows with their labels */
+html body .tg-tools-menu { min-width: 220px; }
+html body .tg-tools-menu > .chip { justify-content: flex-start; border-radius: 10px; border-color: transparent; background: transparent; padding: 10px 12px; }
+html body .tg-tools-menu > .chip .tl { display: inline !important; }
+html body .tg-tools-menu > .chip:hover { background: color-mix(in srgb, var(--accent, #6cf) 14%, transparent); }
+/* more air in the header bar once it is grouped */
+html body header.hdr:has(.tabs-grouped) { row-gap: 12px !important; }
+html body header.hdr:has(.tabs-grouped) > .chips { gap: 8px; }
+html body .tg-tools-menu > .chip { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 10px !important; width: 100% !important;
+  min-height: 0 !important; height: auto !important; border-radius: 10px !important; box-shadow: none !important; font-size: 14px !important; text-align: left; }
+html body .tg-tools-menu > .chip > * { margin: 0 !important; }
+html body header.hdr nav.tabs.tabs-grouped { background: transparent !important; border-color: transparent !important; box-shadow: none !important; justify-content: flex-start; padding-left: 0; }
+
+/* Option folds (fold.js): data-fold rows become compact dropdown buttons with a floating panel */
+html body .opt-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; margin: 10px 0; }
+html body .opt-fold { position: relative; display: inline-block; margin: 8px 0; }
+html body .opt-row > .opt-fold { margin: 0; }
+html body .opt-sum { list-style: none; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; padding: 8px 14px; border-radius: 999px; font-size: 13.5px;
+  border: 1px solid color-mix(in srgb, var(--text, #fff) 16%, transparent); background: color-mix(in srgb, var(--text, #fff) 5%, transparent); }
+html body .opt-sum::-webkit-details-marker { display: none; }
+html body .opt-sum:hover, html body .opt-fold[open] > .opt-sum { border-color: color-mix(in srgb, var(--accent, #6cf) 60%, transparent); background: color-mix(in srgb, var(--accent, #6cf) 12%, transparent); }
+html body .opt-car { font-size: .75em; opacity: .7; transition: transform .2s ease; }
+html body .opt-fold[open] .opt-car { transform: rotate(180deg); }
+html body .opt-fold > .opt-panel { position: absolute; left: 0; top: calc(100% + 8px); z-index: 60; min-width: 300px; max-width: min(560px, 92vw);
+  display: grid !important; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 14px; padding: 14px !important; margin: 0 !important;
+  border-radius: 16px !important; border: 1px solid color-mix(in srgb, var(--text, #fff) 14%, transparent) !important;
+  background: color-mix(in srgb, var(--bg, #06101e) 92%, transparent) !important; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 24px 60px -18px rgba(0, 0, 0, .8) !important; animation: tg-in .16s ease-out; }
+html body .opt-fold > .opt-panel > label { display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
+html body .opt-fold > .opt-panel > label:has(select) { grid-column: 1 / -1; justify-content: space-between; }
+html body .opt-fold > .opt-panel select { max-width: 330px; }
+html body .opt-fold > .opt-panel > strong, html body .opt-fold > .opt-panel > .fine { grid-column: 1 / -1; }
+html body .opt-fold:has(> .opt-panel[hidden]) { display: none !important; }
+html body .opt-fold > .opt-panel > .grp, html body .opt-fold > .opt-panel > p { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+html body .opt-fold > .opt-panel.scan-bar { min-width: min(520px, 92vw); }
+html body .opt-fold > .angle-cfg > strong { display: none; }
+
+/* Collapsible side cards + clamped explanations (cards.js) */
+html body .cf-head { position: relative; cursor: pointer; padding-right: 34px !important; user-select: none; }
+html body .cf-btn { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; border-radius: 999px; padding: 0; cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--text, #fff) 16%, transparent); background: transparent; color: inherit; font-size: 12px; line-height: 1; transition: transform .2s ease, border-color .2s; }
+html body .cf-head:hover .cf-btn { border-color: var(--accent, #6cf); color: var(--accent, #6cf); }
+html body .cf-collapsed .cf-btn { transform: translateY(-50%) rotate(-90deg); }
+html body .cf-collapsed > :not(.cf-head) { display: none !important; }
+html body .cf-collapsed { padding-bottom: 12px !important; }
+html body .cf-collapsed > .cf-head { margin-bottom: 0 !important; }
+html body p.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 2px; }
+html body p.clamp.clamp-open { display: block; -webkit-line-clamp: unset; }
+html body .clamp-more { background: none; border: 0; padding: 0 0 6px; color: var(--accent, #6cf); font-size: 12px; cursor: pointer; }
+html body .clamp-more:hover { text-decoration: underline; }
+/* a little more air between stacked side cards */
+html body main.mode aside, html body main.mode .side { gap: 14px; }
+html body .lab-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 10px; }
+html body .lab-ctl > .opt-fold { margin: 0; }
+html body .lab-ctl > .views { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+/* Imaging launcher tiles */
+html body .launch-row { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 4px 0 18px !important; }
+html body .launch-tile { display: flex; align-items: center; gap: 14px; text-align: left; padding: 16px 18px; border-radius: 18px; cursor: pointer; color: var(--text, #fff); font: inherit;
+  border: 1px solid color-mix(in srgb, var(--text, #fff) 12%, transparent); background: color-mix(in srgb, var(--bg2, #0b1628) 80%, transparent); transition: border-color .2s, transform .2s, background .2s; }
+html body .launch-tile:hover { border-color: color-mix(in srgb, var(--accent, #6cf) 60%, transparent); background: color-mix(in srgb, var(--accent, #6cf) 8%, var(--bg2, #0b1628)); transform: translateY(-1px); }
+html body .lt-ic { font-size: 26px; width: 46px; height: 46px; flex: none; display: grid; place-items: center; border-radius: 14px; background: color-mix(in srgb, var(--accent, #6cf) 14%, transparent); }
+html body .lt-tx { display: grid; gap: 3px; flex: 1; } html body .lt-tx b { font-size: 15px; } html body .lt-tx small { font-size: 12.5px; opacity: .7; line-height: 1.4; }
+html body .lt-go { opacity: .5; font-size: 18px; transition: transform .2s, opacity .2s; } html body .launch-tile:hover .lt-go { opacity: 1; transform: translateX(3px); }
+:root[data-motion="off"] .launch-tile, :root[data-motion="off"] .lt-go { transition: none; }
+html body .launch-row { align-items: stretch !important; } html body .launch-row > .launch-tile { margin: 0 !important; height: 100%; vertical-align: top; }
+
+/* "On this page" bar (pagenav.js) */
+html body .pn-bar { position: sticky; top: var(--pn-top, 130px); z-index: 30; display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  margin: 0 0 16px; padding: 7px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--text, #fff) 12%, transparent);
+  background: color-mix(in srgb, var(--bg, #06101e) 82%, transparent); backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 12px 30px -18px rgba(0, 0, 0, .8); }
+html body .pn-bar::-webkit-scrollbar { display: none; }
+html body .pn-l { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .55; padding: 0 8px 0 6px; white-space: nowrap; }
+html body .pn-bar > button { flex: none; white-space: nowrap; padding: 6px 12px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; opacity: .8; }
+html body .pn-bar > button:hover { opacity: 1; background: color-mix(in srgb, var(--text, #fff) 7%, transparent); }
+html body .pn-bar > button.on { opacity: 1; background: color-mix(in srgb, var(--accent, #6cf) 18%, transparent); border-color: color-mix(in srgb, var(--accent, #6cf) 50%, transparent); }
+html body .pn-jump { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; white-space: nowrap; }
+html body .pn-jump select { max-width: 340px; }
+html body .pn-cur { font-size: 13px; opacity: .7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body .pn-replaced { display: none !important; }
+html body main.mode .pn-sec { scroll-margin-top: calc(var(--pn-top, 130px) + 64px); }
+/* Nutrition plan form: fields never overflow their cell, more air */
+html body .nu-form { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important; gap: 14px 16px !important; margin: 10px 0 16px !important; }
+html body .nu-form label { min-width: 0; gap: 6px !important; }
+html body .nu-form input:not([type=checkbox]):not([type=radio]), html body .nu-form select { width: 100%; min-width: 0; box-sizing: border-box; padding: 8px 10px !important; }
+html body .pn-bar > button[hidden] { display: none; }
+/* Document-style tabs grow with their content, so the sticky header and "On this page" bar stay pinned while you
+   scroll (before, body was one screen tall and long pages overflowed it). Full-screen app tabs (mirror, lab, diag,
+   atlas) keep the one-screen layout. */
+html:has(body > main.mode:not([hidden]):not(#mode-mirror):not(#mode-lab):not(#mode-diag):not(#mode-atlas)),
+html:has(body > main.mode:not([hidden]):not(#mode-mirror):not(#mode-lab):not(#mode-diag):not(#mode-atlas)) > body { height: auto; min-height: 100%; }
+html body > main.mode:not([hidden]):not(#mode-mirror):not(#mode-lab):not(#mode-diag):not(#mode-atlas) { flex: 1 0 auto; }
+/* ---------------------------------------------------------------- phones (mobile pass, 2026-12-21)
+   solid header and section bar so text never shows through, option panels span the row instead of running off the edge,
+   wide tables scroll inside their card, stacked status rows, badges keep their own width */
+html body .sp-topic .ts-em { justify-self: start; }
+html body .about { grid-template-columns: minmax(0, 1fr); }
+body:not(:has(#mode-atlas:not([hidden]), #mode-mirror:not([hidden]), #mode-lab:not([hidden]))) #atlas-lite-note { display: none; }
+@media (max-width: 760px) {
+  html body header.hdr, html body header.hdr.is-floating { background: color-mix(in srgb, var(--bg) 90%, transparent) !important; }
+  html body header.hdr.is-floating { box-shadow: 0 -10px 0 4px color-mix(in srgb, var(--bg) 96%, transparent), 0 18px 40px -24px rgba(0, 0, 0, .8) !important; }
+  html body .pn-bar { background: color-mix(in srgb, var(--bg) 95%, transparent); border-radius: 14px; padding: 6px 8px; }
+  html body .pn-l { display: none; }
+  html body .mx-pop { background: color-mix(in srgb, var(--bg) 96%, transparent) !important; }
+  html body .pn-jump select { max-width: 100%; min-width: 0; }
+  html body :has(> .opt-fold) { position: relative; }
+  html body .opt-fold { position: static; }
+  html body .opt-fold > .opt-panel, html body .opt-fold > .opt-panel.scan-bar { left: 0; right: 0; min-width: 0; max-width: none; }
+  html body .opt-fold > .opt-panel select { max-width: 100%; min-width: 0; }
+  html body main.mode table.tt, html body .about .lic-table { display: block; overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+  html body .about .lic-table td:first-child { min-width: 110px; }
+  html body #mode-train .status { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  html body #mode-train .status .links-row { flex-wrap: wrap; }
+  html body #mode-train .status .bar { display: flex; flex-wrap: wrap; gap: 8px; }
+}
