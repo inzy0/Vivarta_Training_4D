@@ -1,6 +1,6 @@
 # Training 4D + Motion Lab 4D · Vivarta 4D (static public site)
 
-Live site: https://inzy0.github.io/training-4D/
+Live site: https://inzy0.github.io/Vivarta_Training_4D/
 
 Free, non-commercial, education only. Not a medical device; no diagnosis or advice.
 

@@ -4,14 +4,14 @@
 // Cards and QR codes are built by tools/share_card_build.py and were checked by decoding.
 // The link always points to the public site, so a QR scanned from a local copy still opens something.
 const PUB = {
-  vivarta: { url: 'https://inzy0.github.io/Vivarta_4D/', card: '/training-4D/img/share/vivarta-share.png', qr: '/training-4D/img/share/qr-vivarta-logo.svg' },
-  training: { url: 'https://inzy0.github.io/training-4D/', card: '/training-4D/img/share/vivarta-share-training.png', qr: '/training-4D/img/share/qr-training-logo.svg' },
+  vivarta: { url: 'https://inzy0.github.io/Vivarta_4D/', card: '/Vivarta_Training_4D/img/share/vivarta-share.png', qr: '/Vivarta_Training_4D/img/share/qr-vivarta-logo.svg' },
+  training: { url: 'https://inzy0.github.io/Vivarta_Training_4D/', card: '/Vivarta_Training_4D/img/share/vivarta-share-training.png', qr: '/Vivarta_Training_4D/img/share/qr-training-logo.svg' },
 };
 const TEXT = 'Vivarta 4D: open anatomy, movement and training lab, quoted from named open sources. Education and research only.';
 const MARKS = '.brand .vv-mark, .vv-hmark';
 
 function target() {
-  const kind = /\/training-4D\//i.test(location.pathname) ? 'training' : 'vivarta';
+  const kind = /\/Vivarta_Training_4D\//i.test(location.pathname) ? 'training' : 'vivarta';
   return { ...PUB[kind], kind, local: !/\.github\.io$/i.test(location.hostname) };
 }
 
