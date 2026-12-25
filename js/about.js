@@ -9,7 +9,7 @@ const $ = (s) => document.querySelector(s);
 function shareCard() {
   const training = /\/training-4D\//i.test(location.pathname);
   const qr = training ? '/training-4D/img/share/qr-training-logo.svg' : '/training-4D/img/share/qr-vivarta-logo.svg';
-  const url = training ? 'https://inzy0.github.io/training-4D/' : 'https://inzy0.github.io/meridian-4D/';
+  const url = training ? 'https://inzy0.github.io/training-4D/' : 'https://inzy0.github.io/Vivarta_4D/';
   const short = url.replace(/^https:\/\//, '').replace(/\/$/, '');
   const name = training ? 'training-4d-qr' : 'vivarta-4d-qr';
   return `<section class="card about-share" id="about-share">
