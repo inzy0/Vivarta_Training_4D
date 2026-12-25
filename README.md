@@ -1,4 +1,4 @@
-# Meridian Training 4D + Motion Lab 4D (static public site)
+# Training 4D + Motion Lab 4D · PFC.Inzi.4D (static public site)
 
 Live site: https://inzy0.github.io/training-4D/
 
